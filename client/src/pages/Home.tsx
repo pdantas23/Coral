@@ -79,7 +79,7 @@ export default function Home() {
   }, []);
 
   function goWhatsApp() {
-    const msg = encodeURIComponent("Olá! Gostaria de um atendimento personalizado.");
+    const msg = encodeURIComponent("Olá, vim pelo link na bio e gostaria de ver os acessórios disponíveis.");
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener,noreferrer");
   }
 

@@ -32,26 +32,6 @@ BEFORE UPDATE ON public.profiles_coral
 FOR EACH ROW
 EXECUTE FUNCTION public.set_updated_at();
 
--- 4. trigger para criar profile automaticamente quando um usuário novo for criado
-
-CREATE OR REPLACE FUNCTION public.handle_new_user_coral()
-RETURNS TRIGGER AS $$
-BEGIN
-  INSERT INTO public.profiles_coral (id, email, role)
-  VALUES (NEW.id, NEW.email, 'comercial')
-  ON CONFLICT (id) DO NOTHING;
-
-  RETURN NEW;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
-
-DROP TRIGGER IF EXISTS on_auth_user_created_coral ON auth.users;
-
-CREATE TRIGGER on_auth_user_created_coral
-AFTER INSERT ON auth.users
-FOR EACH ROW
-EXECUTE FUNCTION public.handle_new_user_coral();
-
 -- 5. habilitar RLS
 
 ALTER TABLE public.profiles_coral ENABLE ROW LEVEL SECURITY;
@@ -83,5 +63,5 @@ WITH CHECK (true);
 INSERT INTO public.profiles_coral (id, email, role)
 SELECT id, email, 'comercial'
 FROM auth.users
-WHERE email = 'comercialcoral@royalhub.com.br'
+WHERE email = 'coralcomercial@royalhub.com.br'
 ON CONFLICT (id) DO NOTHING;

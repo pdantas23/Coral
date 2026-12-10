@@ -116,7 +116,6 @@ export default function Catalog() {
     const number = phone.replace(/\D/g, "");
     const imageUrl = product.imagem_url ?? (product.imagens?.[0]?.url ?? "");
     let message = `Olá! Tenho interesse na peça *${product.nome}*. Pode me passar mais informações?`;
-    if (imageUrl) message += `\n\n${imageUrl}`;
     return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   }
 
